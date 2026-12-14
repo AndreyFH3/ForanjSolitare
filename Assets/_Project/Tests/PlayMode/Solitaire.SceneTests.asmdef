@@ -1,0 +1,5 @@
+{
+    "name": "Solitaire.SceneTests",
+    "references": ["UnityEngine.UI"],
+    "optionalUnityReferences": ["TestAssemblies"]
+}

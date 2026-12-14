@@ -1,0 +1,8 @@
+{
+    "name": "Solitaire.Application",
+    "references": [
+        "Solitaire.Domain",
+        "Solitaire.Generation"
+    ],
+    "noEngineReferences": true
+}

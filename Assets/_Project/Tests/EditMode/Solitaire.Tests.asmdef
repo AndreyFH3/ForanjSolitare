@@ -1,0 +1,6 @@
+{
+    "name": "Solitaire.Tests",
+    "references": ["Solitaire.Generation","Solitaire.Domain","Solitaire.Application"],
+    "includePlatforms": ["Editor"],
+    "optionalUnityReferences": ["TestAssemblies"]
+}

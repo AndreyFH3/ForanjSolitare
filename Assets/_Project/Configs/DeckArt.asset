@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: dad05f74ae304cd0a2b877cb50000000, type: 3}
+  m_Name: DeckArt
+  m_EditorClassIdentifier:
+  cardPrefab: {fileID: 103, guid: 2f0ee7ed24984a69839fd6933108e232, type: 3}
+  ace: {fileID: 21300002, guid: dad05f74ae304cd0a2b877cb50000021, type: 3}
+  two: {fileID: 21300004, guid: dad05f74ae304cd0a2b877cb50000020, type: 3}
+  three: {fileID: 21300006, guid: dad05f74ae304cd0a2b877cb50000020, type: 3}
+  four: {fileID: 21300008, guid: dad05f74ae304cd0a2b877cb50000020, type: 3}
+  five: {fileID: 21300010, guid: dad05f74ae304cd0a2b877cb50000020, type: 3}
+  six: {fileID: 21300012, guid: dad05f74ae304cd0a2b877cb50000020, type: 3}
+  seven: {fileID: 21300014, guid: dad05f74ae304cd0a2b877cb50000020, type: 3}
+  eight: {fileID: 21300016, guid: dad05f74ae304cd0a2b877cb50000020, type: 3}
+  nine: {fileID: 21300018, guid: dad05f74ae304cd0a2b877cb50000020, type: 3}
+  ten: {fileID: 21300020, guid: dad05f74ae304cd0a2b877cb50000020, type: 3}
+  jack: {fileID: 21300022, guid: dad05f74ae304cd0a2b877cb50000021, type: 3}
+  queen: {fileID: 21300024, guid: dad05f74ae304cd0a2b877cb50000021, type: 3}
+  king: {fileID: 21300026, guid: dad05f74ae304cd0a2b877cb50000021, type: 3}
+  hearts: {fileID: 21300002, guid: 7a3a47cda0f14a46ab50a433294f1111, type: 3}
+  diamonds: {fileID: 21300026, guid: 7a3a47cda0f14a46ab50a433294f1111, type: 3}
+  spades: {fileID: 21300024, guid: 7a3a47cda0f14a46ab50a433294f1111, type: 3}
+  clubs: {fileID: 21300022, guid: 7a3a47cda0f14a46ab50a433294f1111, type: 3}
+  back: {fileID: 21300028, guid: f9eebdd47bd5fd44490a66060704b5a3, type: 3}
+  red: {r: 0.73, g: 0.09, b: 0.1, a: 1}
+  black: {r: 0.07, g: 0.08, b: 0.17, a: 1}
+  rankSymbols:
+  - {fileID: 21300002, guid: 16ef479c35b04083a50928b36ef1d9f3, type: 3}
+  - {fileID: 21300004, guid: 16ef479c35b04083a50928b36ef1d9f3, type: 3}
+  - {fileID: 21300006, guid: 16ef479c35b04083a50928b36ef1d9f3, type: 3}
+  - {fileID: 21300008, guid: 16ef479c35b04083a50928b36ef1d9f3, type: 3}
+  - {fileID: 21300010, guid: 16ef479c35b04083a50928b36ef1d9f3, type: 3}
+  - {fileID: 21300012, guid: 16ef479c35b04083a50928b36ef1d9f3, type: 3}
+  - {fileID: 21300014, guid: 16ef479c35b04083a50928b36ef1d9f3, type: 3}
+  - {fileID: 21300016, guid: 16ef479c35b04083a50928b36ef1d9f3, type: 3}
+  - {fileID: 21300018, guid: 16ef479c35b04083a50928b36ef1d9f3, type: 3}
+  - {fileID: 21300020, guid: 16ef479c35b04083a50928b36ef1d9f3, type: 3}
+  - {fileID: 21300022, guid: 16ef479c35b04083a50928b36ef1d9f3, type: 3}
+  - {fileID: 21300024, guid: 16ef479c35b04083a50928b36ef1d9f3, type: 3}
+  - {fileID: 21300026, guid: 16ef479c35b04083a50928b36ef1d9f3, type: 3}

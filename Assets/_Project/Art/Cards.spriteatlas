@@ -1,0 +1,122 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Cards
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 1
+      compressionQuality: 50
+      maxTextureSize: 4096
+      textureCompression: 1
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 3
+      m_BuildTarget: DefaultTexturePlatform
+      m_MaxTextureSize: 4096
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: -1
+      m_TextureCompression: 1
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 2800000, guid: dad05f74ae304cd0a2b877cb50000020, type: 3}
+    - {fileID: 2800000, guid: dad05f74ae304cd0a2b877cb50000021, type: 3}
+    - {fileID: 2800000, guid: 7a3a47cda0f14a46ab50a433294f1111, type: 3}
+    - {fileID: 2800000, guid: f9eebdd47bd5fd44490a66060704b5a3, type: 3}
+    - {fileID: 2800000, guid: 16ef479c35b04083a50928b36ef1d9f3, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300006, guid: dad05f74ae304cd0a2b877cb50000020, type: 3}
+  - {fileID: 21300010, guid: dad05f74ae304cd0a2b877cb50000020, type: 3}
+  - {fileID: 21300020, guid: dad05f74ae304cd0a2b877cb50000020, type: 3}
+  - {fileID: 21300004, guid: dad05f74ae304cd0a2b877cb50000020, type: 3}
+  - {fileID: 21300012, guid: dad05f74ae304cd0a2b877cb50000020, type: 3}
+  - {fileID: 21300016, guid: dad05f74ae304cd0a2b877cb50000020, type: 3}
+  - {fileID: 21300018, guid: dad05f74ae304cd0a2b877cb50000020, type: 3}
+  - {fileID: 21300008, guid: dad05f74ae304cd0a2b877cb50000020, type: 3}
+  - {fileID: 21300014, guid: dad05f74ae304cd0a2b877cb50000020, type: 3}
+  - {fileID: 21300026, guid: dad05f74ae304cd0a2b877cb50000021, type: 3}
+  - {fileID: 21300024, guid: dad05f74ae304cd0a2b877cb50000021, type: 3}
+  - {fileID: 21300022, guid: dad05f74ae304cd0a2b877cb50000021, type: 3}
+  - {fileID: 21300002, guid: dad05f74ae304cd0a2b877cb50000021, type: 3}
+  - {fileID: 21300028, guid: f9eebdd47bd5fd44490a66060704b5a3, type: 3}
+  - {fileID: 21300022, guid: 16ef479c35b04083a50928b36ef1d9f3, type: 3}
+  - {fileID: 21300026, guid: 16ef479c35b04083a50928b36ef1d9f3, type: 3}
+  - {fileID: 21300002, guid: 16ef479c35b04083a50928b36ef1d9f3, type: 3}
+  - {fileID: 21300024, guid: 16ef479c35b04083a50928b36ef1d9f3, type: 3}
+  - {fileID: 21300016, guid: 16ef479c35b04083a50928b36ef1d9f3, type: 3}
+  - {fileID: 21300018, guid: 16ef479c35b04083a50928b36ef1d9f3, type: 3}
+  - {fileID: 21300004, guid: 16ef479c35b04083a50928b36ef1d9f3, type: 3}
+  - {fileID: 21300006, guid: 16ef479c35b04083a50928b36ef1d9f3, type: 3}
+  - {fileID: 21300008, guid: 16ef479c35b04083a50928b36ef1d9f3, type: 3}
+  - {fileID: 21300010, guid: 16ef479c35b04083a50928b36ef1d9f3, type: 3}
+  - {fileID: 21300012, guid: 16ef479c35b04083a50928b36ef1d9f3, type: 3}
+  - {fileID: 21300014, guid: 16ef479c35b04083a50928b36ef1d9f3, type: 3}
+  - {fileID: 21300020, guid: 16ef479c35b04083a50928b36ef1d9f3, type: 3}
+  - {fileID: 21300026, guid: 7a3a47cda0f14a46ab50a433294f1111, type: 3}
+  - {fileID: 21300002, guid: 7a3a47cda0f14a46ab50a433294f1111, type: 3}
+  - {fileID: 21300024, guid: 7a3a47cda0f14a46ab50a433294f1111, type: 3}
+  - {fileID: 21300022, guid: 7a3a47cda0f14a46ab50a433294f1111, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - three
+  - five
+  - ten
+  - two
+  - six
+  - eight
+  - nine
+  - four
+  - seven
+  - king
+  - queen
+  - jack
+  - ace
+  - Back
+  - Rank_J
+  - Rank_K
+  - Rank_A
+  - Rank_Q
+  - Rank_8
+  - Rank_9
+  - Rank_2
+  - Rank_3
+  - Rank_4
+  - Rank_5
+  - Rank_6
+  - Rank_7
+  - Rank_10
+  - Diamonds
+  - Hearts
+  - Spades
+  - Clubs
+  m_RenderDataMap: {}
+  m_Tag: Cards
+  m_IsVariant: 0
