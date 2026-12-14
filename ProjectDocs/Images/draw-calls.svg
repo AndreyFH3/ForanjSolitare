@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="270" viewBox="0 0 900 270">
+<rect width="900" height="270" rx="14" fill="#122629"/>
+<g font-family="Arial,sans-serif" fill="#f3f5ef">
+<text x="32" y="38" font-size="21" font-weight="bold">Draw Calls · Unity Editor</text>
+<text x="866" y="38" font-size="16" text-anchor="end">Seed 168217140 · 12 181 кадров</text>
+<path d="M66 207V106H832.7V81H843.1V106H865V207Z" fill="#205450"/>
+<path d="M66 81H865" stroke="#f8c679" stroke-dasharray="6 5"/>
+<path d="M66 106H832.7V81H843.1V106H865" fill="none" stroke="#61debf" stroke-width="3"/>
+<path d="M66 207H865" stroke="#728988"/>
+<g font-size="16" fill="#d0dfdf"><text x="34" y="86" fill="#f8c679">5</text><text x="34" y="112">4</text><text x="34" y="212">0</text>
+<text x="66" y="234">2</text><text x="865" y="234" text-anchor="end">12 182</text><text x="465" y="234" text-anchor="middle">Номер кадра</text>
+<text x="850" y="70" text-anchor="end" fill="#61debf">Пик 5 · кадры 11 690–11 848</text>
+<text x="90" y="165" font-size="20" fill="#ffffff">0 кадров выше лимита</text></g></g></svg>

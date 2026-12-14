@@ -20,12 +20,21 @@ namespace Solitaire.Bootstrap
         }
 
         [Serializable]
+        public struct StartupReading
+        {
+            public int frame;
+            public long defaultDraws;
+            public long[] rawDraws;
+        }
+
+        [Serializable]
         public sealed class Report : Metrics
         {
             public string startedUtc;
             public bool editor;
             public int seed;
             public Metrics drawCalls;
+            public List<StartupReading> startupReadings = new List<StartupReading>(8);
         }
 
         [Serializable]
@@ -34,6 +43,8 @@ namespace Solitaire.Bootstrap
             public int limit = 5;
             public string status;
             public int samples;
+            public int multipleSampleFrames;
+            public int bufferLimitHits;
             public int lastFrame;
             public int peak;
             public bool compacted;
@@ -53,16 +64,47 @@ namespace Solitaire.Bootstrap
             {
                 if (value == enabled) return;
                 enabled = value;
+                if (!value) ConfigurePause(false, PauseThreshold);
                 UnityEditor.SessionState.SetBool(RecordKey, value);
             }
+        }
+
+        const string PauseKey = "Solitaire.BatchLog.Pause";
+        const string ThresholdKey = "Solitaire.BatchLog.Threshold";
+        public static bool PauseOnExcess { get; private set; } = UnityEditor.SessionState.GetBool(PauseKey, false);
+        public static int PauseThreshold { get; private set; } = UnityEditor.SessionState.GetInt(ThresholdKey, 5);
+        static int pauseRevision;
+        int seenRevision;
+        const int RecoveryFrames = 3;
+        int recoveryRemaining;
+
+        public static void ConfigurePause(bool pause, int threshold)
+        {
+            threshold = Math.Max(0, threshold);
+            if (pause == PauseOnExcess && threshold == PauseThreshold) return;
+            PauseOnExcess = pause;
+            PauseThreshold = threshold;
+            if (pause) Enabled = true;
+            UnityEditor.SessionState.SetBool(PauseKey, pause);
+            UnityEditor.SessionState.SetInt(ThresholdKey, threshold);
+            pauseRevision++;
         }
 
         public static Report Active { get; private set; }
 
         readonly Report report = new Report();
         readonly string file;
+        const int Capacity = 64;
+        readonly List<ProfilerRecorderSample> readings = new List<ProfilerRecorderSample>(Capacity);
+
+        // These counters already contain totals. Keep individual readings for peak detection.
+        static ProfilerRecorder StartCounter(string name) =>
+            ProfilerRecorder.StartNew(ProfilerCategory.Render, name, Capacity,
+                ProfilerRecorderOptions.WrapAroundWhenCapacityReached);
+
         ProfilerRecorder recorder;
         ProfilerRecorder draws;
+        ProfilerRecorder startupDefault;
         bool disposed;
 
         public BatchLog(int seed)
@@ -73,14 +115,15 @@ namespace Solitaire.Bootstrap
             report.seed = seed;
             file = Path.Combine(UnityEngine.Application.persistentDataPath, "BatchLogs",
                 now.ToString("yyyyMMdd-HHmmss-fffffff") + ".json");
-            recorder = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Batches Count");
+            recorder = StartCounter("Batches Count");
             if (!recorder.Valid)
             {
                 recorder.Dispose();
-                recorder = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Total Batches Count");
+                recorder = StartCounter("Total Batches Count");
             }
             report.drawCalls = new Metrics();
-            draws = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Draw Calls Count");
+            draws = StartCounter("Draw Calls Count");
+            startupDefault = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Draw Calls Count");
             Active = report;
             Debug.Log("[BatchLog] " + file);
         }
@@ -89,15 +132,57 @@ namespace Solitaire.Bootstrap
         {
             if (disposed) return;
             Sample(report, recorder);
-            Sample(report.drawCalls, draws);
+            int peak = Sample(report.drawCalls, draws);
+            if (startupDefault.Valid)
+            {
+                if (report.startupReadings.Count < 8)
+                {
+                    var raw = new long[readings.Count];
+                    for (int i = 0; i < raw.Length; i++) raw[i] = readings[i].Value;
+                    report.startupReadings.Add(new StartupReading
+                    {
+                        frame = Time.frameCount - 1,
+                        defaultDraws = startupDefault.Count > 0 ? startupDefault.LastValue : -1,
+                        rawDraws = raw
+                    });
+                }
+                else startupDefault.Dispose();
+            }
+            if (!PauseOnExcess || peak < 0) return;
+            if (seenRevision != pauseRevision)
+            {
+                recoveryRemaining = 0;
+                seenRevision = pauseRevision;
+            }
+
+            // Resuming the editor can briefly interrupt the render counters.
+            if (peak <= PauseThreshold)
+            {
+                if (recoveryRemaining > 0) recoveryRemaining--;
+                return;
+            }
+            bool armed = recoveryRemaining == 0;
+            recoveryRemaining = RecoveryFrames;
+            if (!armed) return;
+
+            Debug.Log($"[BatchLog] Draw Calls {peak} > {PauseThreshold}, frame {report.drawCalls.lastFrame}, seed {report.seed}");
+            UnityEditor.EditorApplication.isPaused = true;
         }
 
-        static void Sample(Metrics report, ProfilerRecorder recorder)
+        int Sample(Metrics report, ProfilerRecorder recorder)
         {
-            if (!recorder.Valid || recorder.Count == 0) return;
-            int frame = Time.frameCount - 1;
-            int batches = (int)recorder.LastValue;
-            Append(report, frame, batches);
+            readings.Clear();
+            if (!recorder.Valid) return -1;
+            recorder.CopyTo(readings, true);
+            if (readings.Count == 0) return -1;
+            if (readings.Count > 1) report.multipleSampleFrames++;
+            if (readings.Count == Capacity) report.bufferLimitHits++;
+
+            int peak = 0;
+            foreach (var reading in readings)
+                peak = Math.Max(peak, (int)reading.Value);
+            Append(report, Time.frameCount - 1, peak);
+            return peak;
         }
 
         // Merge equal-sized groups of changes, leaving the newest 512 untouched.
@@ -174,6 +259,7 @@ namespace Solitaire.Bootstrap
             Save();
             recorder.Dispose();
             draws.Dispose();
+            if (startupDefault.Valid) startupDefault.Dispose();
             if (Active == report) Active = null;
             disposed = true;
         }

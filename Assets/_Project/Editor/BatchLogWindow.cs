@@ -92,7 +92,12 @@ namespace Solitaire.Editor
             if (GUILayout.Button("Folder") && Directory.Exists(Folder)) EditorUtility.RevealInFinder(Folder);
             EditorGUILayout.EndHorizontal();
             if (skipped > 0) EditorGUILayout.HelpBox($"Unreadable reports or folder ({skipped})", MessageType.Warning);
-            EditorGUILayout.LabelField("Limit ≤ 5   •   Startup includes frames 1–2", EditorStyles.boldLabel);
+            EditorGUILayout.BeginHorizontal();
+            bool pause = GUILayout.Toggle(BatchLog.PauseOnExcess, "Pause when Draw Calls >", GUILayout.ExpandWidth(false));
+            int threshold = EditorGUILayout.IntField(BatchLog.PauseThreshold, GUILayout.Width(72));
+            EditorGUILayout.EndHorizontal();
+            BatchLog.ConfigurePause(pause, threshold);
+            EditorGUILayout.LabelField("Report limit ≤ 5   •   Startup includes frames 1–2", EditorStyles.boldLabel);
             var active = source == 1 ? null : live;
             var current = reports.Find(r => r.startedUtc == selected && Visible(r))
                           ?? active ?? reports.Find(Visible);
